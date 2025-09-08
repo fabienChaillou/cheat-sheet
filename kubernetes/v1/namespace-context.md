@@ -1,0 +1,97 @@
+
+
+# Kubernetes : Namespace et Contextes
+
+
+## Les Namespaces
+
+
+<br>
+
+* namespace : un espace cloisonné (potentiellement gestion de droits...)
+
+
+* namespace : permettre de lancer plusieurs pods identiques sur un même cluster
+
+
+* ordonner et sécuriser ses déploiements
+
+
+* exemple : le namespace kube-system
+
+
+```shell
+kubectl get pods
+
+kubectl get pods -n kube-system
+```
+
+----------------------------------------------------------------------------------
+
+
+## Les Contextes
+
+
+<br>
+
+* contexte : qui sommes nous, où sommes nous ? (conf par défaut du namespace par ex)
+
+
+<br>
+
+* la config view : paramètre des kubeconfig
+
+```shell
+kubectl config view
+```
+
+<br>
+
+* lister les contextes
+
+```shell
+kubectl config get-contexts
+kubectl config current-context    
+```
+
+<br>
+
+* lister les namespaces
+
+```shell
+kubectl get namespace
+```
+
+
+---------------------------------------------------------------------------
+
+
+## Création namespaces et contextes
+
+
+<br>
+
+* création d'un namespace
+
+```shell
+kubectl create namespace xavki
+kubectl create deploy monnginx --image nginx -n xavki
+```
+
+<br>
+
+* création d'un contexte
+
+```shell
+kubectl config set-context xavki --namespace xavki --user kubernetes-admin --cluster kubernetes
+```
+
+<br>
+
+* switch de contexte
+
+```shell
+kubectl config use-context xavki
+```
+
+* suppression : utiliser "delete"

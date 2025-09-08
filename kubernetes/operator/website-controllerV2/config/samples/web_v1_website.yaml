@@ -1,0 +1,6 @@
+apiVersion: web.example.com/v1
+kind: Website
+metadata:
+  name: monsite
+spec:
+  url: "https://example.com"

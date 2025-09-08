@@ -1,0 +1,10 @@
+domain: example.com
+repo: github.com/ton_user/website-operator
+version: 3
+
+projectName: website-operator
+
+resources:
+- group: web.example.com
+  version: v1
+  kind: Website
